@@ -27,7 +27,12 @@ const ArtisanProfilePage: React.FC = () => {
     <div className="pb-20 bg-black">
       {/* Banner */}
       <div className="relative h-[400px] overflow-hidden">
-        <img src={artisan.bannerImageUrl} className="w-full h-full object-cover" alt="Banner" />
+        <img 
+          src={artisan.bannerImageUrl} 
+          className="w-full h-full object-cover" 
+          alt="MOULD Artisan" 
+          referrerPolicy="no-referrer"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
         <div className="absolute bottom-10 left-6">
           <h2 className="text-4xl font-bold serif mb-2">{artisan.name}</h2>
@@ -57,11 +62,12 @@ const ArtisanProfilePage: React.FC = () => {
             {artisan.story}
           </p>
           <img 
-            src="https://images.unsplash.com/photo-1579541591970-e5780dc6b31f?auto=format&fit=crop&q=80&w=800" 
+            src="https://images.unsplash.com/photo-1579541591970-e5780dc6b31f?q=80&w=800&auto=format&fit=crop" 
             className="w-full aspect-video object-cover rounded-2xl" 
-            alt="Process"
+            alt="MOULD Process"
+            referrerPolicy="no-referrer"
           />
-          <p className="text-[10px] text-white/30 text-center">작업실에서의 한 장면, 김민수 명인</p>
+          <p className="text-[10px] text-white/30 text-center">작업실에서의 한 장면, {artisan.name}</p>
         </div>
 
         {/* Works */}

@@ -59,7 +59,7 @@ const CheckoutPage: React.FC<{ cart: CartItem[] }> = ({ cart }) => {
         <div className="grid grid-cols-2 gap-3">
           {[
             { id: 'card', name: '신용/체크카드', icon: CreditCard },
-            { id: 'pay', name: 'Najeon Pay', icon: ShieldCheck },
+            { id: 'pay', name: '모울드 페이', icon: ShieldCheck },
           ].map(method => (
             <button
               key={method.id}

@@ -24,7 +24,7 @@ const CartPage: React.FC<Props> = ({ cart, onUpdateQuantity, onRemove }) => {
         </div>
         <div>
           <h3 className="text-xl font-bold mb-2 serif">장바구니가 비어있습니다</h3>
-          <p className="text-white/40 text-sm">Najeon의 특별한 컬렉션을 채워보세요.</p>
+          <p className="text-white/40 text-sm">모울드의 특별한 컬렉션을 채워보세요.</p>
         </div>
         <button 
           onClick={() => navigate('/shop')}

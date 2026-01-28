@@ -20,7 +20,29 @@ export interface Artisan {
   bannerImageUrl: string;
   story: string;
   philosophy: string;
-  products: string[]; // Product IDs
+  products: string[];
+}
+
+export interface Story {
+  id: string;
+  category: string;
+  date: string;
+  title: string;
+  summary: string;
+  imageUrl: string;
+  isNew?: boolean;
+}
+
+export interface WelfareProgram {
+  id: string;
+  title: string;
+  partner: string; // 지자체 명칭
+  location: string;
+  period: string;
+  target: string; // 참여 대상 (예: 만 65세 이상)
+  imageUrl: string;
+  description: string;
+  status: 'available' | 'closed' | 'upcoming';
 }
 
 export interface CartItem extends Product {
