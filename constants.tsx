@@ -102,6 +102,16 @@ export const ARTISANS: Artisan[] = [
     story: '나전칠기의 전통을 3대째 이어오고 있는 공방입니다.',
     philosophy: '시간이 흘러도 변치 않는 빛깔을 선사합니다.',
     products: ['p2']
+  },
+  {
+    id: 'a3',
+    name: '목운 공예',
+    title: '나무에 숨결을 불어넣는 조각가',
+    profileImageUrl: 'https://images.unsplash.com/photo-1595213648515-3df73e3ef991?q=80&w=400&auto=format&fit=crop',
+    bannerImageUrl: 'https://cdn.phototourl.com/uploads/2026-01-28-b81a6ef7-c2f7-42d6-bd91-222b5eb4f0d0.png',
+    story: '나무의 결을 따라 세월을 조각하는 목운 공예입니다.',
+    philosophy: '자연이 준 선물에 감사를 담아 깎습니다.',
+    products: ['p4']
   }
 ];
 

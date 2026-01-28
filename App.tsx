@@ -58,7 +58,7 @@ const App: React.FC = () => {
 
   return (
     <Router>
-      <div className="max-w-md mx-auto min-h-screen bg-neutral-950 flex flex-col relative pb-20 shadow-2xl">
+      <div className="max-w-md mx-auto min-h-screen bg-neutral-950 flex flex-col relative shadow-2xl">
         <Header />
         <main className="flex-1 overflow-y-auto bg-black">
           <Routes>
@@ -111,11 +111,17 @@ const Navigation: React.FC<{ cartCount: number }> = ({ cartCount }) => {
   const navigate = useNavigate();
   const location = useLocation();
   
+  // Conditionally hide navigation on sub-pages that have their own fixed action footers
+  const hideOnPaths = ['/product/', '/checkout', '/complete'];
+  const shouldHide = hideOnPaths.some(path => location.pathname.startsWith(path));
+
+  if (shouldHide) return null;
+
   const navItems = [
     { icon: Home, path: '/', label: 'HOME' },
     { icon: Search, path: '/shop', label: 'SHOP' },
     { icon: BookOpen, path: '/artisans', label: 'STORY' },
-    { icon: Users, path: '/link', label: 'MPP' }, // LINK -> MPP 로 변경
+    { icon: Users, path: '/link', label: 'MPP' },
     { icon: ShoppingBag, path: '/cart', label: 'CART', count: cartCount },
     { icon: User, path: '/mypage', label: 'MY' },
   ];
