@@ -118,24 +118,41 @@ export const ARTISANS: Artisan[] = [
 export const WELFARE_PROGRAMS: WelfareProgram[] = [
   {
     id: 'w1',
-    title: '시니어 나전칠기 클래스',
-    partner: '서울특별시 x 진성공방',
-    location: '서울 공예박물관 제1교육실',
-    period: '2024.06.01 - 2024.07.31',
-    target: '서울시 거주 만 65세 이상',
-    imageUrl: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?q=80&w=800&auto=format&fit=crop',
-    description: '장인의 지도로 나전칠기 소품을 직접 만들어보며 자존감을 높이는 상생 프로그램입니다.',
-    status: 'available'
+    title: '시니어 달항아리 빚기 클래스',
+    partner: '서울시 종로구',
+    location: '종로구 북촌 한옥마을 공방',
+    period: '2023.11.12 - 11.24',
+    target: '종로구 거주 시니어',
+    imageUrl: 'https://images.unsplash.com/photo-1565193298357-bb09772c6762?q=80&w=800&auto=format&fit=crop',
+    description: '장인의 지도로 달항아리를 직접 만들어보며 자존감을 높이는 상생 프로그램입니다.',
+    status: 'available',
+    category: '도자기',
+    badge: 'RECRUITING'
   },
   {
     id: 'w2',
-    title: '은빛 도예 힐링 워크숍',
-    partner: '강남구청 x 김민수 도예가',
-    location: '강남 시니어 클럽 센터',
-    period: '2024.06.15 - 2024.08.15',
-    target: '강남구 거주 시니어 누구나',
-    imageUrl: 'https://images.unsplash.com/photo-1464851707681-f9d5fdaccea8?q=80&w=800&auto=format&fit=crop',
-    description: '물레 성형과 핸드페인팅을 통해 창작의 즐거움을 느끼는 복지 사업입니다.',
-    status: 'upcoming'
+    title: '전통 자수 보자기 제작 워크숍',
+    partner: '서울시 종로구',
+    location: '인사동 전통문화 지원센터',
+    period: '2023.11.05 - 11.10',
+    target: '전통 자수에 관심 있는 시니어',
+    imageUrl: 'https://images.unsplash.com/photo-1582213726893-edc4446bbda3?q=80&w=800&auto=format&fit=crop',
+    description: '한 땀 한 땀 정성을 담아 나만의 보자기를 완성하는 힐링 워크숍입니다.',
+    status: 'available',
+    category: '전통자수',
+    badge: 'CLOSING SOON'
+  },
+  {
+    id: 'w3',
+    title: '소반 만들기 시니어 목공 기초',
+    partner: '서울시 성북구',
+    location: '성북동 목공예 체험관',
+    period: '2023.12.01 - 12.15',
+    target: '목공예를 배우고 싶은 성북구 주민',
+    imageUrl: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=800&auto=format&fit=crop',
+    description: '나무를 만지며 소반을 직접 조립하고 마감해보는 기초 목공예 과정입니다.',
+    status: 'available',
+    category: '목공예',
+    badge: 'RECRUITING'
   }
 ];

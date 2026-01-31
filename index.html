@@ -10,8 +10,8 @@
     <style>
         body {
             font-family: 'Pretendard', sans-serif;
-            background-color: #050505;
-            color: #ffffff;
+            background-color: #F8F9FA;
+            color: #1A1A1A;
             -webkit-tap-highlight-color: transparent;
         }
         .serif { font-family: 'Noto+Serif+KR', serif; }
@@ -27,6 +27,13 @@
         }
         ::-webkit-scrollbar {
             display: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 <script type="importmap">

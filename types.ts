@@ -39,10 +39,12 @@ export interface WelfareProgram {
   partner: string; // 지자체 명칭
   location: string;
   period: string;
-  target: string; // 참여 대상 (예: 만 65세 이상)
+  target: string; // 참여 대상
   imageUrl: string;
   description: string;
   status: 'available' | 'closed' | 'upcoming';
+  category: '도자기' | '전통자수' | '목공예' | '기타';
+  badge?: string;
 }
 
 export interface CartItem extends Product {

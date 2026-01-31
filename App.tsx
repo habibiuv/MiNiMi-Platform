@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { HashRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { Home, ShoppingBag, User, BookOpen, ChevronLeft, Search, Share2, Heart, Users } from 'lucide-react';
+import { Home, ShoppingBag, User, BookOpen, ChevronLeft, Search, Bell, Heart, Users } from 'lucide-react';
 import { Product, CartItem } from './types.ts';
 import { PRODUCTS } from './constants.tsx';
 
@@ -58,9 +58,9 @@ const App: React.FC = () => {
 
   return (
     <Router>
-      <div className="max-w-md mx-auto min-h-screen bg-neutral-950 flex flex-col relative shadow-2xl">
+      <div className="max-w-md mx-auto min-h-screen bg-[#F8F9FA] flex flex-col relative shadow-2xl border-x border-gray-200/50 text-neutral-800">
         <Header />
-        <main className="flex-1 overflow-y-auto bg-black">
+        <main className="flex-1 overflow-y-auto">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/shop" element={<ShopPage />} />
@@ -84,24 +84,30 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isMPP = location.pathname === '/link';
 
   return (
-    <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md px-5 py-4 flex items-center justify-between border-b border-white/5">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg px-5 py-4 flex items-center justify-between border-b border-gray-100 h-[65px] shadow-sm">
       {!isHome ? (
         <button onClick={() => navigate(-1)} className="p-1">
-          <ChevronLeft className="w-6 h-6 text-white" />
+          <ChevronLeft className="w-6 h-6 text-neutral-800" />
         </button>
       ) : (
-        <div className="w-8" />
+        <div className="w-8 h-8 p-1" />
       )}
-      <h1 
-        className="text-xl font-bold tracking-[0.15em] text-white cursor-pointer serif uppercase"
-        onClick={() => navigate('/')}
-      >
-        MOULD
-      </h1>
-      <button className="p-1">
-        <Search className="w-5 h-5 text-white/70" />
+      
+      <div className="text-center flex flex-col items-center">
+        <h1 
+          className="text-lg font-bold tracking-[0.2em] text-neutral-900 cursor-pointer serif uppercase"
+          onClick={() => navigate('/')}
+        >
+          {isMPP ? 'MPP' : 'MOULD'}
+        </h1>
+        {isMPP && <p className="text-[7px] text-[#D99026] font-bold uppercase tracking-tighter -mt-0.5">PARTNERS PROGRAM</p>}
+      </div>
+
+      <button className="p-1 text-neutral-400">
+        {isMPP ? <Bell className="w-5 h-5" /> : <Search className="w-5 h-5" />}
       </button>
     </header>
   );
@@ -111,7 +117,6 @@ const Navigation: React.FC<{ cartCount: number }> = ({ cartCount }) => {
   const navigate = useNavigate();
   const location = useLocation();
   
-  // Conditionally hide navigation on sub-pages that have their own fixed action footers
   const hideOnPaths = ['/product/', '/checkout', '/complete'];
   const shouldHide = hideOnPaths.some(path => location.pathname.startsWith(path));
 
@@ -127,26 +132,29 @@ const Navigation: React.FC<{ cartCount: number }> = ({ cartCount }) => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-black/90 backdrop-blur-lg border-t border-white/10 px-4 py-3 flex justify-between items-center z-50">
-      {navItems.map((item) => (
-        <button
-          key={item.path}
-          onClick={() => navigate(item.path)}
-          className={`flex flex-col items-center gap-1 transition-all flex-1 ${
-            location.pathname === item.path ? 'text-white' : 'text-white/40'
-          }`}
-        >
-          <div className="relative">
-            <item.icon className={`w-5 h-5 ${location.pathname === item.path ? 'scale-110' : ''}`} />
-            {item.count !== undefined && item.count > 0 && (
-              <span className="absolute -top-1.5 -right-2 bg-indigo-500 text-[10px] font-bold text-white w-4 h-4 rounded-full flex items-center justify-center">
-                {item.count}
-              </span>
-            )}
-          </div>
-          <span className="text-[10px] font-semibold">{item.label}</span>
-        </button>
-      ))}
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md border-t px-4 py-3 flex justify-between items-center z-50 bg-white/90 backdrop-blur-xl border-gray-100 shadow-[0_-5px_20px_rgba(0,0,0,0.03)]">
+      {navItems.map((item) => {
+        const isActive = location.pathname === item.path;
+        return (
+          <button
+            key={item.label}
+            onClick={() => navigate(item.path)}
+            className={`flex flex-col items-center gap-1 transition-all flex-1 ${
+              isActive ? 'text-[#D99026]' : 'text-neutral-300'
+            }`}
+          >
+            <div className="relative">
+              <item.icon className={`w-5 h-5 ${isActive ? 'scale-110 drop-shadow-sm' : ''}`} />
+              {item.count !== undefined && item.count > 0 && (
+                <span className="absolute -top-1.5 -right-2 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center bg-[#D99026] text-white shadow-sm">
+                  {item.count}
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] font-bold">{item.label}</span>
+          </button>
+        );
+      })}
     </nav>
   );
 };

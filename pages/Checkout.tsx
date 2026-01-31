@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, MapPin, CreditCard, ShieldCheck } from 'lucide-react';
+import { ChevronRight, MapPin, CreditCard, ShieldCheck, ChevronLeft } from 'lucide-react';
 import { CartItem } from '../types';
 
 const CheckoutPage: React.FC<{ cart: CartItem[] }> = ({ cart }) => {
@@ -14,83 +14,92 @@ const CheckoutPage: React.FC<{ cart: CartItem[] }> = ({ cart }) => {
   const [paymentMethod, setPaymentMethod] = useState('card');
 
   return (
-    <div className="p-6 pb-40 space-y-10">
-      <h2 className="text-2xl font-bold serif">Order & Pay</h2>
+    <div className="p-6 pb-48 space-y-10 bg-white min-h-screen">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-2xl font-bold serif text-black">Order & Pay</h2>
+        <span className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">STEP 02/03</span>
+      </div>
 
       {/* Shipping Address */}
       <section className="space-y-4">
-        <h3 className="text-xs font-bold tracking-widest text-white/40 uppercase">Shipping Info</h3>
-        <div className="bg-white/5 p-5 rounded-2xl border border-white/5 flex items-center justify-between">
+        <h3 className="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase pl-1">Shipping Info</h3>
+        <div className="bg-gray-50 p-6 rounded-[32px] border border-gray-100 flex items-center justify-between shadow-sm active:scale-[0.99] transition-all cursor-pointer">
           <div className="flex gap-4 items-start">
-            <MapPin className="w-5 h-5 text-indigo-400 flex-shrink-0 mt-1" />
+            <div className="p-2.5 bg-white rounded-2xl border border-gray-100 shadow-sm">
+              <MapPin className="w-5 h-5 text-[#D99026]" />
+            </div>
             <div>
-              <p className="font-bold text-sm mb-1">김태호 [기본배송지]</p>
-              <p className="text-xs text-white/40 leading-relaxed">
+              <div className="flex items-center gap-2 mb-1">
+                <p className="font-bold text-sm text-black">김태호</p>
+                <span className="px-1.5 py-0.5 bg-[#FFF9F0] text-[8px] text-[#D99026] font-bold rounded border border-[#D99026]/10">기본</span>
+              </div>
+              <p className="text-xs text-gray-500 leading-relaxed font-medium">
                 서울특별시 중구 태평로1가 31<br />
                 서울시청 3층 302호
               </p>
-              <p className="text-xs text-white/40 mt-1">010-1234-5678</p>
+              <p className="text-[10px] text-gray-400 mt-2 font-bold uppercase tracking-tighter">010-1234-5678</p>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-white/20" />
+          <ChevronRight className="w-5 h-5 text-gray-300" />
         </div>
       </section>
 
       {/* Items Summary */}
       <section className="space-y-4">
-        <h3 className="text-xs font-bold tracking-widest text-white/40 uppercase">Order Items</h3>
-        <div className="bg-white/5 p-5 rounded-2xl border border-white/5 divide-y divide-white/5">
+        <h3 className="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase pl-1">Order Items</h3>
+        <div className="bg-gray-50 p-6 rounded-[32px] border border-gray-100 divide-y divide-gray-200/50 shadow-sm">
           {cart.map((item, idx) => (
             <div key={item.id} className={`flex gap-4 items-center ${idx === 0 ? 'pb-4' : 'py-4'}`}>
-              <img src={item.imageUrl} className="w-16 h-16 object-cover rounded-lg" alt={item.name} />
+              <img src={item.imageUrl} className="w-16 h-16 object-cover rounded-2xl border border-white shadow-sm" alt={item.name} />
               <div className="flex-1 min-w-0">
-                <h4 className="font-bold text-sm truncate">{item.name}</h4>
-                <p className="text-xs text-white/40">{item.quantity}개 / {item.price.toLocaleString()}원</p>
+                <h4 className="font-bold text-sm text-black truncate">{item.name}</h4>
+                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">{item.quantity} UNIT / {item.price.toLocaleString()} KRW</p>
               </div>
             </div>
           ))}
-          {cart.length > 2 && <p className="pt-4 text-center text-xs text-white/40 italic font-serif">외 {cart.length - 2}개 품목</p>}
+          {cart.length > 2 && <p className="pt-4 text-center text-[10px] text-gray-400 font-bold uppercase tracking-widest italic">and {cart.length - 2} more items</p>}
         </div>
       </section>
 
       {/* Payment Method */}
       <section className="space-y-4">
-        <h3 className="text-xs font-bold tracking-widest text-white/40 uppercase">Payment Method</h3>
-        <div className="grid grid-cols-2 gap-3">
+        <h3 className="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase pl-1">Payment Method</h3>
+        <div className="grid grid-cols-2 gap-4">
           {[
-            { id: 'card', name: '신용/체크카드', icon: CreditCard },
-            { id: 'pay', name: '모울드 페이', icon: ShieldCheck },
+            { id: 'card', name: 'Credit Card', icon: CreditCard, color: 'text-[#D99026]' },
+            { id: 'pay', name: 'MOULD PAY', icon: ShieldCheck, color: 'text-emerald-500' },
           ].map(method => (
             <button
               key={method.id}
               onClick={() => setPaymentMethod(method.id)}
-              className={`flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all ${
+              className={`flex flex-col items-center gap-3 p-6 rounded-[32px] border transition-all shadow-sm ${
                 paymentMethod === method.id 
-                  ? 'bg-indigo-500/10 border-indigo-500 text-white' 
-                  : 'bg-white/5 border-transparent text-white/40'
+                  ? 'bg-white border-black text-black scale-[1.02] shadow-xl shadow-black/5' 
+                  : 'bg-gray-50 border-gray-100 text-gray-400'
               }`}
             >
-              <method.icon className={`w-6 h-6 ${paymentMethod === method.id ? 'text-indigo-400' : 'text-white/20'}`} />
-              <span className="text-[10px] font-bold uppercase">{method.name}</span>
+              <method.icon className={`w-7 h-7 ${paymentMethod === method.id ? method.color : 'text-gray-200'}`} />
+              <span className="text-[10px] font-bold uppercase tracking-widest">{method.name}</span>
             </button>
           ))}
         </div>
       </section>
 
       {/* Bottom Floating Bar */}
-      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-6 py-4 bg-gradient-to-t from-black via-black to-transparent">
-        <div className="bg-neutral-900 rounded-2xl p-5 border border-white/10 shadow-2xl space-y-4">
-          <div className="flex justify-between items-center">
-            <span className="text-xs text-white/40 uppercase font-bold tracking-widest">Total Pay</span>
-            <span className="text-2xl font-extrabold text-white">{finalPrice.toLocaleString()}원</span>
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md px-6 py-8 bg-white/80 backdrop-blur-xl border-t border-gray-100 z-50">
+        <div className="flex justify-between items-end mb-6 px-1">
+          <div>
+            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em] mb-1">Total Amount</p>
+            <h4 className="text-2xl font-black text-black tracking-tight">{finalPrice.toLocaleString()}원</h4>
           </div>
-          <button 
-            onClick={() => navigate('/complete')}
-            className="w-full py-4 najeon-gradient text-black font-extrabold text-lg rounded-xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
-          >
-            결제하기
-          </button>
+          <p className="text-[9px] text-[#D99026] font-bold">무료배송 혜택 적용됨</p>
         </div>
+        <button 
+          onClick={() => navigate('/complete')}
+          className="w-full py-5 bg-black text-white font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-2xl shadow-black/20"
+        >
+          결제 진행하기
+        </button>
       </div>
     </div>
   );
